@@ -1,0 +1,35 @@
+
+<div class="tab-wrapper" style="border: 1px solid #ccc; padding: 10px;">
+  <h4>{{ title }}</h4>
+  <button (click)="display()">{{isExpaned ? 'Đóng': 'Hiện chi tiết'}}</button>
+
+  <!-- <ng-container *ngIf="isExpaned">
+      <ng-container *ngTemplateOutlet="externalTemplate">
+      </ng-container>
+
+  </ng-container> -->
+<ng-container *ngIf="isExpaned">
+   @for (item of externalTemplate; track item) {
+
+      <ng-container *ngTemplateOutlet="item">
+      </ng-container>
+    }
+</ng-container>
+
+<!-- cái .first để nó trả về bản vẻ đầu tiên -->
+
+<ng-container *ngIf="isExpaned">
+  @for (item of data; track $index) {
+    <ng-container
+      [ngTemplateOutlet]="templates.first"
+      [ngTemplateOutletContext]="{ $implicit: item, index: $index }">
+      <!-- implicit : biến mặc định giúp ở ngoài file cha nó cũng bt là item còn thg kia phải khai báo đúng -->
+    </ng-container>
+  }
+</ng-container>
+
+
+
+  <p *ngIf="!externalTemplate">Chưa có nội dung nào được truyền vào!</p>
+</div>
+

@@ -1,0 +1,32 @@
+.btn-primary{
+  color: red;
+}
+.btn-secondary{
+  background-color: aqua;
+}
+
+.highlight{
+  background-color: black;
+  padding: 5px;
+}
+
+.shadow{
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.style_binding{
+  background-color: aqua;
+}
+
+.isFinished{
+  animation: isFinished 1.5s ease-in-out infinite; // diễn viên -- thời gian diễn ra -- cách nó diễn ra -- làm bn lần(vô cưc)
+}
+
+/* 1. Kịch bản mượt mà */
+@keyframes isFinished { //kịch bản
+  0% { opacity: 1; }
+  50% { opacity: 0.2; } /* Không biến mất hẳn, chỉ mờ đi */
+  100% { opacity: 1; }
+}
+
+

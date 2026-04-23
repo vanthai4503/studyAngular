@@ -1,0 +1,16 @@
+<header>
+  @if(isLogin){
+      <p>Login</p>
+    }
+    @else {
+      <p>Error</p>
+    }
+
+    <button (click)="clickIf()">Click</button>
+
+    @for (item of list; track item) {
+      <ul>
+        <li>{{item}}</li>
+      </ul>
+    }
+</header>

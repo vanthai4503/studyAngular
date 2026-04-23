@@ -1,0 +1,121 @@
+<!-- <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+  <label>Tên người dùng:</label>
+  <input type="text" formControlName="userName">
+  <p>{{name}}</p>
+
+  @if (userForm.get('userName')?.invalid && userForm.get('userName')?.touched) {
+    <small style="color: red;">Tối đa là 8.</small>
+  }
+
+  <label>Email:</label>
+  <input type="email" formControlName="email">
+
+  <form formGroupName="itemForm" (ngSubmit)="onRadio()">
+    <label>Chọn:</label>
+    <label>
+      <input type="radio" value="option1" formControlName="radioItem"> Option 1
+    </label>
+    <label>
+      <input type="radio" value="option2" formControlName="radioItem"> Option 2
+    </label>
+
+    @if(userForm.get('itemForm')?.get('radioItem')?.invalid ) {
+      <small style="color: red;">Chọn đi!</small>
+    }
+  </form>
+
+  <input type="area" formControlName="area">
+  @if(userForm.get('area')?.invalid) {
+    <small style="color: blueviolet;">Nhập vừa thôi</small>
+  }
+  <input type="range" min="0" max="100" formControlName="score">
+  <input type="color" formControlName="favoriteColor">
+  <input type="file" formControlName="avatar">
+
+  <input type="date" formControlName="birthDate">
+  <input type="text" formControlName="name">
+  <input type="number" formControlName="age">
+  <input type="password" formControlName="password">
+
+
+    Checkbox
+  <input type="checkbox" formControlName="agreeTerms">
+
+  Radio buttons (cùng formControlName)
+  <label>
+    <input type="radio" value="male" formControlName="gender"> Nam
+  </label>
+  <label>
+    <input type="radio" value="female" formControlName="gender"> Nữ
+  </label>
+
+  <select formControlName="country">
+  <option value="">Chọn quốc gia</option>
+  <option value="vn">Việt Nam</option>
+  <option value="th">Thái Lan</option>
+</select> -->
+
+
+  <!-- <button type="submit"  >Gửi</button>
+  @if(userForm.invalid) {
+      <small >Bạn chưa nhập chưa chọn hãy chọn đi</small>
+  }
+  <button type="submit" [disabled]="userForm.invalid" >Gửi</button> </form>  -->
+
+
+  <form [formGroup]="signForm">
+    <p>Họ tên:</p>
+   <input
+      type="text"
+      formControlName="name"
+      [style.border]="signForm.get('name')?.invalid && signForm.get('name')?.touched
+        ? '3px solid red'
+        : '3px solid blue'  ">
+
+    @if(signForm.get('name')?.invalid && signForm.get('name')?.touched){
+      <small style="color: red;">Sai cú pháp nhập liệu</small>
+    }
+
+    <p>Email</p>
+    @if(signForm.get('email')?.invalid && signForm.get('email')?.touched){
+      <input type="email" formControlName="email" style="border: 3px solid red;">
+      <small style="color: red;">Nhập sai email</small>
+    }
+     @else {
+      <input type="email" formControlName="email" style="border: 3px solid blue;">
+    }
+
+    <select formControlName="course">
+      <option value="Angular">Angular</option>
+      <option value="Vue">Vue</option>
+      <option value="React">React</option>
+    </select>
+
+    <input type="radio" value="Beginner" formControlName="level"> Beginner
+    <input type="radio" value="Advanced" formControlName="level"> Advanced
+
+    <input type="checkbox" formControlName="skill"> HTML/CSS và JS
+    <input type="checkbox" formControlName="commit"> Đồng ý điều khoản
+
+    <button [disabled]="signForm.invalid" (click)="btnPost()">Sign up</button>
+  </form>
+
+
+  <form [formGroup]="taskForm">
+      <input type="text" formControlName="title">
+
+      <div formArrayName="subTasks" >
+        <h3>Danh sách việc con:</h3>
+
+    @for (item of subTasks.controls; track $index) {
+      <div>
+        <input [formControlName]="$index" placeholder="Nhập việc con...">
+
+        <button type="button" (click)="removeSubTask($index)">Xóa</button>
+      </div>
+      }
+
+      <button type="button" (click) ="addSubTask()">+ Thêm việc con</button>
+
+      </div>
+  </form>

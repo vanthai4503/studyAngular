@@ -1,0 +1,42 @@
+<!-- <div class="exe1">
+<button class="btn" [class] = "{'btn-primary': isPrimary, 'btn-secondary':!isPrimary}" (click)="togglePrimary()">Click me</button>
+<button class="btn"
+[class] = "{isPrimary}"
+[class] = "{isHighlighted}"
+[class.hello] = "true"
+[class] = "isPrimary ? 'btn-primary' : 'btn-secondary'"
+(click)="togglePrimary()">Click me</button>
+</div> -->
+
+<!-- <div class="exe2">
+  <div class="card" [class]="{'shadow': hasShadow, 'highlight': isHighlighted}"></div>
+  <button (click)="toggelChange()">Click</button>
+</div> -->
+
+<!-- <button [class.motthe]="false">cho sa  </button>
+<button [class] = "['li' ,'b']"></button>-->
+
+<div class="style_binding" [style.width.px] ="30">STYLE</div>
+<!-- <div class="style_binding" [style.color]="'red'">STYLE</div> -->
+<div class="test" [style]="myStyles">s</div>
+<!-- <div class="style_binding" [style]="{
+  'background-color': 'black',
+  'color' : 'white'
+}">STYLE 2</div> -->
+
+<div [style]="{'font-style': canItalic ? 'italic' : 'normal'}">
+  Chữ nghiêng hay thẳng?
+</div>
+
+
+<div class="main">
+  <div class="process_bar" [style]="percent <= 30 ? error :
+  percent > 30 && percent <= 70 ? warning : safe " [style.width.%]="percent"
+  [class.isFinished] = "percent === 100"
+
+  >{{percent}} </div>
+  <button (click)="inrcrease()">Tăng </button>
+  <button (click)="resetPercent()">Reset</button>
+</div>
+
+

@@ -1,0 +1,8 @@
+.toggle-wrapper {
+  background: red;
+  padding: 5px;
+}
+
+.toggle-wrapper.checked {
+  background: green;
+}

@@ -1,0 +1,11 @@
+<h2>Danh sách công việc</h2>
+    <ul>
+      @for (item of todos(); track item.id) {
+        <li>content nè:{{ item.content }}</li>
+        <li>id nè:{{ item.id }}</li>
+        <button (click)="renameTodo(item,'test')">Edit</button>
+        <button (click)="deleteTodo(item.id)">Delete</button>
+      }
+    </ul>
+
+<button (click)="addTodo()">Thêm</button>

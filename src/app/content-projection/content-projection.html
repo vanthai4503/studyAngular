@@ -1,0 +1,11 @@
+<button
+  class="toggle-wrapper"
+  [class.checked]="checked"
+  tabindex="0"
+  (click)="toggle()"
+>
+  <div class="toggle"></div>
+</button>
+<div class="toogle-label">
+  <ng-content></ng-content>
+</div>

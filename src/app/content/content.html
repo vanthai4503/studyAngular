@@ -1,0 +1,51 @@
+
+
+<div class="content">
+    <ul class="list">
+      <li>Tên: {{obj.name}}</li>
+      <li>Tuổi:  {{obj.age}}</li>
+      <li>Nghê nghiệp: {{obj.job}}</li>
+    </ul>
+    <div class="img_content">
+      <img [src]="anh" alt="Tiểu vũ">
+      <button (click)="changeImg()">Nhấn</button>
+    </div>
+
+    <div class="display">{{text}}</div>
+    <button (click)="changetext()">click</button>
+
+    <div class="input_search">
+      <input [type]="typeTS" placeholder="Nhập gì giờ" (input)="realtimeInput($event)">
+      <span>{{inputText}}</span>
+    </div>
+
+    <div class="toggle">
+      <div class="text_toggle" [hidden]="isHiden">{{textToggle}}</div>
+      <!-- <button (click)="toggleCLick()">Thay đổi hiển thị</button> -->
+      <button (click)="styletoggle()">Thay đổi hiển thị</button>
+    </div>
+
+    <div class="number">
+      <div class="txtNum">{{number}}</div>
+      <button (click)="increase()">Tăng</button>
+      <button (click)="reduce()">Giảm</button>
+    </div>
+
+    <input [(ngModel)]="ngText">
+    <p>{{ ngText }}</p>
+
+    <div class="exe1">
+      <input [(ngModel)]="textExe1" >
+      <p>Hiển thị {{textExe1.toUpperCase()}}</p>
+    </div>
+
+     <div class="exe2">
+      <input [(ngModel)]="exe2Name" >
+      <input [(ngModel)]="exe2Age" >
+      <p>Tên {{exe2Name}}</p>
+      <p>Tuổi {{exe2Age}}</p>
+
+      <button (click)="resetBtn()">Reset</button>
+    </div>
+  </div>
+
